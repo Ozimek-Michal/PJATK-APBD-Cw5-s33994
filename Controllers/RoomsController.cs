@@ -35,7 +35,7 @@ public class RoomsController : ControllerBase
     }
 
     [HttpGet("building/{buildingCode}")]
-    public IActionResult GetByBuilding(string buildingCode)
+    public IActionResult GetByBuildingCode(string buildingCode)
     {
         var rooms = MockDB.Rooms.Where(r => r.BuildingCode.ToLower() == buildingCode.ToLower());
         return Ok(rooms.ToList());
@@ -57,7 +57,7 @@ public class RoomsController : ControllerBase
         
         if (room is null)
         {
-            return NotFound($"Sala o id: {id} nie istnieje");
+            return NotFound($"Sala o id {id} nie istnieje");
         }
 
         room.Name = updatedRoom.Name;
@@ -77,13 +77,13 @@ public class RoomsController : ControllerBase
         
         if (room is null)
         {
-            return NotFound($"Sala o id: {id} nie istnieje");
+            return NotFound($"Sala o id {id} nie istnieje");
         }
 
         bool hasReservations = MockDB.Reservations.Any(r => r.RoomId == id);
         if (hasReservations)
         {
-            return Conflict($"Sala o id: {id} posiada rezerwacje i nie może zostać usunięta");
+            return Conflict($"Sala o id  {id} posiada rezerwacje i nie może zostać usunięta");
         }
 
         MockDB.Rooms.Remove(room);
