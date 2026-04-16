@@ -15,7 +15,7 @@ public class Room
     public int Floor { get; set; }
 
     [Required]
-    [Range(1, int.MaxValue, ErrorMessage = "Pojemność musi być większa od zera.")]
+    [Range(1, int.MaxValue)]
     public int Capacity { get; set; }
 
     [Required]

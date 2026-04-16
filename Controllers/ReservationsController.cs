@@ -28,7 +28,7 @@ public class ReservationsController : ControllerBase
         
         if (reservation is null)
         {
-            return NotFound($"Rezerwacja o id: {id} nie istnieje");
+            return NotFound($"Rezerwacja o id {id} nie istnieje");
         }
         
         return Ok(reservation);
@@ -39,12 +39,11 @@ public class ReservationsController : ControllerBase
     {
         if (reservation.EndTime <= reservation.StartTime)
         {
-            ModelState.AddModelError(nameof(reservation.EndTime), "Czas zakończenia musi być późniejszy niż czas rozpoczęcia.");
-            return ValidationProblem(ModelState);
+            return BadRequest("Czas zakończenia musi być późniejszy niż czas rozpoczęcia.");
         }
 
         var room = MockDB.Rooms.FirstOrDefault(r => r.Id == reservation.RoomId);
-        if (room is null) return BadRequest($"Sala o id: {reservation.RoomId} nie istnieje");
+        if (room is null) return BadRequest($"Sala o id {reservation.RoomId} nie istnieje");
         if (!room.IsActive) return BadRequest("Wybrana sala jest oznaczona jako nieaktywna");
 
         bool isConflict = MockDB.Reservations.Any(r =>
@@ -66,15 +65,14 @@ public class ReservationsController : ControllerBase
     {
         if (updatedReservation.EndTime <= updatedReservation.StartTime)
         {
-            ModelState.AddModelError(nameof(updatedReservation.EndTime), "Czas zakończenia musi być późniejszy niż czas rozpoczęcia.");
-            return ValidationProblem(ModelState);
+            return BadRequest("Czas zakończenia musi być późniejszy niż czas rozpoczęcia.");
         }
 
         var reservation = MockDB.Reservations.FirstOrDefault(x => x.Id == id);
-        if (reservation is null) return NotFound($"Rezerwacja o id: {id} nie istnieje");
+        if (reservation is null) return NotFound($"Rezerwacja o id {id} nie istnieje");
 
         var room = MockDB.Rooms.FirstOrDefault(r => r.Id == updatedReservation.RoomId);
-        if (room is null) return BadRequest($"Sala o id: {updatedReservation.RoomId} nie istnieje");
+        if (room is null) return BadRequest($"Sala o id {updatedReservation.RoomId} nie istnieje");
 
         bool isConflict = MockDB.Reservations.Any(r =>
             r.Id != id &&
@@ -103,7 +101,7 @@ public class ReservationsController : ControllerBase
         
         if (reservation is null)
         {
-            return NotFound($"Rezerwacja o id: {id} nie istnieje");
+            return NotFound($"Rezerwacja o id {id} nie istnieje");
         }
 
         MockDB.Reservations.Remove(reservation);
